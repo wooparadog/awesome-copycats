@@ -360,6 +360,11 @@ end
 tag.connect_signal("property::selected", update_systray_screen)
 client.connect_signal("focus", update_systray_screen)
 
+-- StatusNotifierItem (D-Bus) tray icons, shown on every screen. Needs an awesome
+-- build with awful.widget.statusnotifier (awesomeWM/awesome#2995); on older
+-- builds rc.lua starts snixembed instead, which bridges them into the systray.
+local statusnotifier = awful.widget.statusnotifier
+
 -- ── Wibar builders ───────────────────────────────────────────────────────────
 
 local function buildVolume(s)
@@ -401,6 +406,7 @@ local function buildRightWidgets(s, wp)
   local pre_clock_color = local_configs.enable_bat and "#CB755B" or "#4B3B51"
   return {
     layout = wibox.layout.fixed.horizontal,
+    statusnotifier and statusnotifier() or nil,
     systray,
     buildAiSegment(s),
     wibox.container.background(buildVolume(s), "#343434"),
