@@ -57,10 +57,11 @@ awful.spawn.with_shell(
     .. "dbus-update-activation-environment --systemd DBUS_SESSION_BUS_ADDRESS DISPLAY XAUTHORITY DESKTOP_SESSION XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE;"
     .. "systemctl --user start awesome-session.target;"
     .. "dex --environment awesome --autostart;" -- https://github.com/jceb/dex
-    -- StatusNotifierItem tray icons: shown natively by awful.widget.statusnotifier
-    -- (see theme.lua); older awesome builds bridge them into the systray instead.
+    -- StatusNotifierItem tray icons: shown natively by wibox.widget.systray on
+    -- awesome builds with SNI support; older builds bridge them into the
+    -- systray with snixembed instead (running both duplicates every icon).
     -- https://github.com/awesomeWM/awesome/issues/2995
-    .. (awful.widget.statusnotifier and "" or "snixembed --fork;")
+    .. (pcall(require, "wibox.widget.systray.statusnotifier") and "" or "snixembed --fork;")
     .. "vicinae server;"
 )
 
