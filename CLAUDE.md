@@ -40,6 +40,7 @@ Generic widgets and utilities owned by this repo, usable across themes. Required
 - `lib/pipewire.lua` - PipeWire/PulseAudio volume bar widget factory
 - `lib/binclock.lua` - Binary clock widget
 - `lib/launchbar.lua` - Quick-launch bar widget
+- `lib/sni_gtk_menu.lua` - Native GTK menus for the StatusNotifierItem tray icons (a `request::menu` handler, enabled from `rc.lua`; upstream awesome only ships `awful.menu` menus)
 
 ### Internal Notification Convention
 All `naughty.notify` calls that originate from within this config (battery alerts, wallpaper change, wifi change, startup errors, etc.) **must** include `app_name = "awesome"`. This marker is checked in `themes/powerarrow-wooparadog/notifications.lua`'s `request::display` handler and causes:

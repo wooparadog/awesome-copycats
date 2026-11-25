@@ -65,6 +65,14 @@ awful.spawn.with_shell(
     .. "vicinae server;"
 )
 
+-- StatusNotifierItem menus as native GTK menus (like the XEmbed icons and
+-- snixembed) instead of awesome's default awful.menu ones. The pcall skips it
+-- on awesome builds without the StatusNotifierItem support.
+do
+    local ok, sni_gtk_menu = pcall(require, "lib.sni_gtk_menu")
+    if ok then sni_gtk_menu.enable() end
+end
+
 -- Variable definitions
 local modkey = "Mod4"
 local altkey = "Mod1"
