@@ -5,3 +5,6 @@
 [submodule "lib/ai"]
 	path = lib/ai
 	url = https://github.com/wooparadog/awesome-ai-agents.git
+[submodule "statusnotifier"]
+	path = statusnotifier
+	url = https://github.com/wooparadog/awesome-statusnotifier.git

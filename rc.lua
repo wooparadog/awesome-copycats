@@ -48,6 +48,17 @@ do
   end)
 end
 
+-- StatusNotifierItem (D-Bus) tray icons, https://github.com/awesomeWM/awesome/issues/2995:
+-- * "module": the statusnotifier module (./statusnotifier, a submodule) adds
+--   them to the systray, on awesome builds with the systray addon_area
+--   (awesomeWM/awesome#4144);
+-- * "builtin": the older SNI builds (wooparadog/awesome sni/* branches) show
+--   them natively;
+-- * nil: snixembed bridges them into the systray.
+local sni_mode = (wibox.widget.systray.get_addon_area and "module")
+  or (pcall(require, "wibox.widget.systray.statusnotifier") and "builtin")
+  or nil
+
 -- Autostart
 -- This function implements the XDG autostart specification
 awful.spawn.with_shell(
@@ -57,18 +68,16 @@ awful.spawn.with_shell(
     .. "dbus-update-activation-environment --systemd DBUS_SESSION_BUS_ADDRESS DISPLAY XAUTHORITY DESKTOP_SESSION XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE;"
     .. "systemctl --user start awesome-session.target;"
     .. "dex --environment awesome --autostart;" -- https://github.com/jceb/dex
-    -- StatusNotifierItem tray icons: shown natively by wibox.widget.systray on
-    -- awesome builds with SNI support; older builds bridge them into the
-    -- systray with snixembed instead (running both duplicates every icon).
-    -- https://github.com/awesomeWM/awesome/issues/2995
-    .. (pcall(require, "wibox.widget.systray.statusnotifier") and "" or "snixembed --fork;")
+    -- snixembed only without SNI support (running both duplicates every icon).
+    .. (sni_mode and "" or "snixembed --fork;")
     .. "vicinae server;"
 )
 
--- StatusNotifierItem menus as native GTK menus (like the XEmbed icons and
--- snixembed) instead of awesome's default awful.menu ones. The pcall skips it
--- on awesome builds without the StatusNotifierItem support.
-do
+-- StatusNotifierItem tray icons, with native GTK menus (like the XEmbed icons
+-- and snixembed) instead of awful.menu ones.
+if sni_mode == "module" then
+    require("statusnotifier").enable({ menu = "gtk" })
+elseif sni_mode == "builtin" then
     local ok, sni_gtk_menu = pcall(require, "lib.sni_gtk_menu")
     if ok then sni_gtk_menu.enable() end
 end

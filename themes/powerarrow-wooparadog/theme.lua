@@ -350,10 +350,9 @@ local ai = local_configs.enable_ai
   or nil
 theme.ai = ai
 
--- Shows both XEmbed and StatusNotifierItem (D-Bus) tray icons on awesome builds
--- with SNI support (awesomeWM/awesome#2995), where the latter must be enabled
--- (statusnotifier_enabled); on older builds rc.lua starts snixembed, which
--- bridges them into it.
+-- Shows the XEmbed tray icons. The StatusNotifierItem (D-Bus) ones are added
+-- by the statusnotifier module (see rc.lua); statusnotifier_enabled is only
+-- used by the older builds with built-in SNI support.
 local systray = wibox.widget.systray()
 systray.statusnotifier_enabled = true
 local function update_systray_screen()
