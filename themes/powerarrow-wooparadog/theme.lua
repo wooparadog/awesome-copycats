@@ -323,9 +323,6 @@ local ai = local_configs.enable_ai
         fg = theme.fg_normal,
         bg = theme.bg_normal,
         position = "top_right",
-        -- Interactive widget popup: the notifications handler gives it a refined
-        -- content-sized layout instead of the custom alert notification template.
-        is_widget_popup = true,
       },
       settings = function(state, widget)
         local text = markup.font(local_configs.ai_icon_font, " \u{f06a9} ") .. markup.font(theme.font, tostring(state.total))
